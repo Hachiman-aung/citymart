@@ -1,0 +1,63 @@
+db-1    | 2026-10-17 04:20:43.579 UTC [41] STATEMENT:  INSERT INTO sales (order_id, sold_at, branch_id, product_id, quantity, unit_price, discount_amount) VALUES ($1::VARCHAR, $2::TIMESTAMP WITHOUT TIME ZONE, $3::INTEGER, $4::INTEGER, $5::INTEGER, $6, $7)
+seed-1  |     cursor.executemany(statement, parameters)
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/psycopg/cursor.py", line 128, in executemany
+seed-1  |     raise ex.with_traceback(None)
+seed-1  | psycopg.errors.ForeignKeyViolation: insert or update on table "sales" violates foreign key constraint "sales_branch_id_fkey"
+seed-1  | DETAIL:  Key (branch_id)=(1) is not present in table "branches".
+seed-1  |
+seed-1  | The above exception was the direct cause of the following exception:
+seed-1  |
+seed-1  | Traceback (most recent call last):
+seed-1  |   File "<frozen runpy>", line 198, in _run_module_as_main
+
+seed-1  |   File "<frozen runpy>", line 88, in _run_code
+seed-1  |   File "/app/app/seed.py", line 87, in <module>
+seed-1  |     seed_database(reset=os.getenv("SEED_RESET", "true").lower() in {"1", "true", "yes"})
+seed-1  |   File "/app/app/seed.py", line 80, in seed_database
+seed-1  |     session.bulk_insert_mappings(Sale, sales)
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4669, in bulk_insert_mappings
+seed-1  |     self._bulk_save_mappings(
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4763, in _bulk_save_mappings
+seed-1  |     with util.safe_reraise():
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 146, in __exit__
+seed-1  |     raise exc_value.with_traceback(exc_tb)
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4752, in _bulk_save_mappings
+seed-1  |     bulk_persistence._bulk_insert(
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/bulk_persistence.py", line 222, in _bulk_insert
+seed-1  |     result = persistence._emit_insert_statements(
+seed-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1048, in _emit_insert_statements
+seed-1  |     result = connection.execute(
+seed-1  |              ^^^^^^^^^^^^^^^^^^^
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1416, in execute
+seed-1  |     return meth(
+seed-1  |            ^^^^^
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/sql/elements.py", line 515, in _execute_on_connection
+seed-1  |     return connection._execute_clauseelement(
+seed-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1638, in _execute_clauseelement
+seed-1  |     ret = self._execute_context(
+seed-1  |           ^^^^^^^^^^^^^^^^^^^^^^
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1843, in _execute_context
+seed-1  |     return self._exec_single_context(
+seed-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1983, in _exec_single_context
+seed-1  |     self._handle_dbapi_exception(
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2352, in _handle_dbapi_exception
+seed-1  |     raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1933, in _exec_single_context
+seed-1  |     self.dialect.do_executemany(
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 939, in do_executemany
+seed-1  |     cursor.executemany(statement, parameters)
+seed-1  |   File "/usr/local/lib/python3.11/site-packages/psycopg/cursor.py", line 128, in executemany
+seed-1  |     raise ex.with_traceback(None)
+seed-1  | sqlalchemy.exc.IntegrityError: (psycopg.errors.ForeignKeyViolation) insert or update on table "sales" violates foreign key constraint "sales_branch_id_fkey"
+seed-1  | DETAIL:  Key (branch_id)=(1) is not present in table "branches".
+seed-1  | [SQL: INSERT INTO sales (order_id, sold_at, branch_id, product_id, quantity, unit_price, discount_amount) VALUES (%(order_id)s::VARCHAR, %(sold_at)s::TIMESTAMP WITHOUT TIME ZONE, %(branch_id)s::INTEGER, %(product_id)s::INTEGER, %(quantity)s::INTEGER, %(unit_price)s, %(discount_amount)s)]
+seed-1  | [parameters: [{'order_id': 'ORD-20251001-01-053-000000', 'sold_at': datetime.datetime(2025, 10, 1, 17, 36), 'branch_id': 1, 'product_id': 54, 'quantity': 3, 'unit_price': Decimal('3179.90'), 'discount_amount': Decimal('95.40')}, {'order_id': 'ORD-20251001-01-084-000001', 'sold_at': datetime.datetime(2025, 10, 1, 16, 16), 'branch_id': 1, 'product_id': 85, 'quantity': 14, 'unit_price': Decimal('5115.42'), 'discount_amount': Decimal('0.00')}, {'order_id': 'ORD-20251001-01-074-000002', 'sold_at': datetime.datetime(2025, 10, 1, 11, 23), 'branch_id': 1, 'product_id': 75, 'quantity': 1, 'unit_price': Decimal('5137.33'), 'discount_amount': Decimal('0.00')}, {'order_id': 'ORD-20251001-01-072-000003', 'sold_at': datetime.datetime(2025, 10, 1, 19, 19), 'branch_id': 1, 'product_id': 73, 'quantity': 1, 'unit_price': Decimal('9954.29'), 'discount_amount': Decimal('497.71')}, {'order_id': 'ORD-20251001-01-066-000004', 'sold_at': datetime.datetime(2025, 10, 1, 16, 0), 'branch_id': 1, 'product_id': 67, 'quantity': 2, 'unit_price': Decimal('25302.03'), 'discount_amount': Decimal('2530.20')}, {'order_id': 'ORD-20251001-01-040-000005', 'sold_at': datetime.datetime(2025, 10, 1, 9, 56), 'branch_id': 1, 'product_id': 41, 'quantity': 2, 'unit_price': Decimal('13290.52'), 'discount_amount': Decimal('1329.05')}, {'order_id': 'ORD-20251001-01-119-000006', 'sold_at': datetime.datetime(2025, 10, 1, 19, 35), 'branch_id': 1, 'product_id': 120, 'quantity': 1, 'unit_price': Decimal('15750.14'), 'discount_amount': Decimal('0.00')}, {'order_id': 'ORD-20251001-01-033-000007', 'sold_at': datetime.datetime(2025, 10, 1, 19, 21), 'branch_id': 1, 'product_id': 34, 'quantity': 1, 'unit_price': Decimal('5245.43'), 'discount_amount': Decimal('0.00')}  ... displaying 10 of 32850 total bound parameter sets ...  {'order_id': 'ORD-20260930-05-060-032848', 'sold_at': datetime.datetime(2026, 9, 30, 8, 14), 'branch_id': 5, 'product_id': 61, 'quantity': 3, 'unit_price': Decimal('19570.90'), 'discount_amount': Decimal('0.00')}, {'order_id': 'ORD-20260930-05-021-032849', 'sold_at': datetime.datetime(2026, 9, 30, 14, 30), 'branch_id': 5, 'product_id': 22, 'quantity': 1, 'unit_price': Decimal('5716.17'), 'discount_amount': Decimal('0.00')}]]
+seed-1  | (Background on this error at: https://sqlalche.me/e/20/gkpj)
+service "seed" didn't complete successfully: exit 1
+
+What's next:cker Desktop   o View Config   w Enable Watch   d Detach
+    Debug this Compose error with Gordon → docker ai "help me fix this compose error"
+PS E:\code\citymart\retail-bi-agent-mvp>
